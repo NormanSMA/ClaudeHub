@@ -27,6 +27,15 @@ body.overlay-body {
 .mascot-btn .mascot {
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
 }
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-btn.petted .mascot {
+    animation: mascot-pet-bounce 420ms ease-in-out infinite;
+  }
+}
+@keyframes mascot-pet-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.04, 0.96); }
+}
 .mascot-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -194,12 +203,12 @@ body.overlay-body {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 28px;
+  min-height: 32px;
   font: 500 12px/1 Inter, sans-serif;
 }
 .island-chispa {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   flex: none;
 }
 /* compacta: chats | Chispa | dato rotativo */
@@ -238,8 +247,20 @@ body.overlay-body {
     transform: translateY(4px);
   }
 }
+.island-expanded .island-head strong {
+  flex: none;
+}
+.island-activity {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 11px;
+}
 .island-level {
   margin-left: auto;
+  flex: none;
   font-size: 11px;
 }
 .island-action {
@@ -279,21 +300,12 @@ body.overlay-body {
 }
 .island-row {
   display: grid;
-  grid-template-columns: 8px minmax(0, 1fr) auto auto;
+  grid-template-columns: 18px minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 8px;
   padding: 5px 2px;
   border-top: 1px solid var(--line);
   font: 12px/1.2 Inter, sans-serif;
-}
-.island-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--line);
-}
-.island-dot.on {
-  background: var(--accent);
 }
 .island-title {
   overflow: hidden;

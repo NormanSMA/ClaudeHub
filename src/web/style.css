@@ -552,6 +552,9 @@ th {
     flex-wrap: wrap;
     row-gap: 6px;
   }
+  .gallery-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* chats activos */
@@ -1080,6 +1083,185 @@ button.primary:disabled {
   color: var(--danger);
 }
 
+/* galeria de mascotas en ajustes */
+.mascot-gallery {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--stat);
+  min-width: 0;
+}
+.gallery-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gallery-header strong {
+  color: var(--text);
+}
+.gallery-header span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.gallery-controls {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.gallery-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.gallery-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.gallery-chips,
+.gallery-emotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gallery-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 100ms ease;
+}
+.gallery-chip:hover {
+  border-color: var(--muted);
+  background: var(--stat);
+}
+.gallery-chip:active {
+  transform: translateY(1px);
+}
+.gallery-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.gallery-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+  font-weight: 600;
+}
+.gallery-chip-error[aria-pressed='true'] {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, var(--card));
+}
+.gallery-chip-alert[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 14%, var(--card));
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+.gallery-pose-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 100ms ease;
+}
+.gallery-pose-btn span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gallery-pose-btn:hover {
+  border-color: var(--muted);
+  background: var(--stat);
+}
+.gallery-pose-btn:active {
+  transform: translateY(1px);
+}
+.gallery-pose-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.gallery-pose-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+  font-weight: 600;
+}
+.gallery-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.gallery-stage-card {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  min-height: 124px;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.gallery-stage-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.gallery-stage-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  min-height: 64px;
+}
+.gallery-stage-canvas {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.gallery-stage-meta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-chip,
+  .gallery-pose-btn {
+    transition: none;
+  }
+}
+
 /* acerca de y version */
 .about-card {
   display: grid;
@@ -1450,8 +1632,11 @@ button.primary:disabled {
 
 /* Interruptor "Animaciones": detiene tambien la mascota, el punto en vivo y el fundido de pestana.
    !important porque los estados de la mascota usan selectores mas especificos. */
-html[data-anim='off'] :is(.mascot, .mascot *, .codex-badge, .provider-badge, .live-dot, .card > *) {
+html[data-anim='off'] :is(.mascot, .mascot *, .codex-badge, .antigravity-badge, .provider-badge, .m-prop-halo, .live-dot, .card > *) {
   animation: none !important;
+}
+html[data-anim='off'] :is(.gallery-chip, .gallery-pose-btn) {
+  transition: none !important;
 }
 html[data-anim='off'] :is(.m-wave, .m-glint) {
   display: none;

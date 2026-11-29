@@ -1,4 +1,11 @@
-import { levelFrom, pickMascotFamily, pickMascotState } from './mascot/mascotState'
+import {
+  activeToolOf,
+  levelFrom,
+  pickMascotFamily,
+  pickMascotPose,
+  pickMascotState,
+  poseActivityLabel,
+} from './mascot/mascotState'
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { animationsOn, setAnimations } from './components/AnimatedNumber'
@@ -150,9 +157,14 @@ function HeaderMascot({ act, live, cfg, omniEnabled }: {
     else if (result.line) setLine(result.line)
   }, [act, live, cfg, omniEnabled, omniFailures])
 
+  const mood = pickMascotState(act)
+  const family = pickMascotFamily(act)
+  const pose = pickMascotPose(act, mood, false)
+  const activity = poseActivityLabel(pose, activeToolOf(act))
+
   return (
-    <div className="header-mascot">
-      <Mascot state={pickMascotState(act)} family={pickMascotFamily(act)} size={56} level={levelFrom(act)?.level} talking={talking} />
+    <div className="header-mascot" title={activity}>
+      <Mascot state={mood} family={family} pose={pose} size={56} level={levelFrom(act)?.level} talking={talking} />
       {line && cfg?.mascot?.talk !== false && (
         <SpeechBubble key={line.id} text={line.text} onTyping={setTalking} onDone={() => setLine(null)} />
       )}
@@ -217,7 +229,7 @@ export function App() {
       {cfg?.demo && <p className="demo-banner">Modo demo: todos los datos son ficticios.</p>}
       {update?.url && (
         <section className="update-banner" role="status" aria-label="Versión nueva">
-          <Mascot state={mood} size={40} announce />
+          <Mascot state={mood} family={pickMascotFamily(act)} pose="wizard" size={40} announce />
           <div className="update-body">
             <p>{balloonText(update)}</p>
             {update.notes.length > 0 && (
