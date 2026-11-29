@@ -14,10 +14,18 @@ function otherModelName(raw: string): string | null {
   const id = raw.replace(EFFORT_RE, '')
   if (id === 'gemini-pro-orchestrator-g1-pro') return 'Gemini 4 Argon'
   if (id === 'gpt-oss-120b') return 'GPT-OSS 120B'
+  if (id === 'jev-latest' || id.startsWith('jev-')) {
+    const ver = id.slice(4)
+    return ver === 'latest' ? 'Jev Latest' : ver ? `Jev ${ver}` : 'Jev'
+  }
+  const ds = id.match(/^deepseek-([a-z0-9.]+)(?:-([a-z0-9.]+))?(?:-([a-z0-9.]+))?$/)
+  if (ds) {
+    return ['DeepSeek', cap(ds[1]), ds[2] ? cap(ds[2]) : '', ds[3] ? cap(ds[3]) : ''].filter(Boolean).join(' ')
+  }
   const gpt = id.match(/^gpt-(\d+(?:\.\d+)?)(?:-([a-z]+))?(?=-|$)/)
   if (gpt) return gpt[2] ? `GPT ${gpt[1]} ${cap(gpt[2])}` : `GPT ${gpt[1]}`
-  const gem = id.match(/^gemini-(\d+(?:\.\d+)?)-([a-z]+)(?=-|$)/)
-  if (gem) return `Gemini ${gem[1]} ${cap(gem[2])}`
+  const gem = id.match(/^gemini-(\d+(?:\.\d+)?)-([a-z]+)(?:-(image))?(?=-|$)/)
+  if (gem) return gem[3] ? `Gemini ${gem[1]} ${cap(gem[2])} ${cap(gem[3])}` : `Gemini ${gem[1]} ${cap(gem[2])}`
   return null
 }
 

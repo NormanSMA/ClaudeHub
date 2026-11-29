@@ -35,6 +35,15 @@ describe('modelName gpt y gemini', () => {
   it('reconoce gemini', () => {
     expect(modelName('gemini-3-flash-preview')).toBe('Gemini 3 Flash')
     expect(modelName('gemini-3.8-flash')).toBe('Gemini 3.8 Flash')
+    expect(modelName('gemini-4-hydrogen')).toBe('Gemini 4 Hydrogen')
+    expect(modelName('gemini-4-argon')).toBe('Gemini 4 Argon')
+    expect(modelName('gemini-3.1-flash-image')).toBe('Gemini 3.1 Flash Image')
+    expect(modelName('gemini-2.5-flash-image')).toBe('Gemini 2.5 Flash Image')
+  })
+  it('reconoce deepseek y jev', () => {
+    expect(modelName('deepseek-v4.1-flash-free')).toBe('DeepSeek V4.1 Flash Free')
+    expect(modelName('deepseek-v4-pro')).toBe('DeepSeek V4 Pro')
+    expect(modelName('jev-latest')).toBe('Jev Latest')
   })
   it('no rompe claude ni ids desconocidos', () => {
     expect(modelName('claude-opus-5-5')).toBe('Opus 5.5')

@@ -52,7 +52,17 @@ describe('tarifas', () => {
     expect(priceOf(model)).toEqual({ input, output, cacheWrite, cacheWrite1h, cacheRead })
   })
 
-  it.each(['desconocido', 'codex-auto-review', 'claude-opus-4-9', 'gpt-6.1-sol-extra', 'toString'])('devuelve null para %s', (model) => {
+  it.each([
+    'desconocido',
+    'codex-auto-review',
+    'claude-opus-4-9',
+    'gpt-6.1-sol-extra',
+    'toString',
+    'gemini-3.1-flash-image',
+    'gemini-2.5-flash-image',
+    'deepseek-v4.1-flash-free',
+    'jev-latest',
+  ])('devuelve null para %s', (model) => {
     expect(priceOf(model)).toBeNull()
     expect(costOf({ ...rec, model })).toBeNull()
   })
