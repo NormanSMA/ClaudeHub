@@ -15,6 +15,12 @@
   --mascot-spark: #93c5fd;
   --mascot-dot: light-dark(#1d4ed8, #7dd3fc);
 }
+.mascot-family-antigravity:not(.mascot-error) {
+  --mascot-body: #7c5cff;
+  --mascot-cheek: #c4b5fd;
+  --mascot-spark: #38bdf8;
+  --mascot-dot: light-dark(#5b21b6, #38bdf8);
+}
 .mascot-error {
   --mascot-body: #ff6f61;
   --mascot-cheek: #ff9f94;
@@ -128,7 +134,8 @@
 }
 
 .mascot-family-codex.mascot-alert .m-body,
-.mascot-family-gemini.mascot-alert .m-body {
+.mascot-family-gemini.mascot-alert .m-body,
+.mascot-family-antigravity.mascot-alert .m-body {
   animation: shake 0.3s steps(2, end) infinite;
 }
 
@@ -170,7 +177,7 @@
   50% { opacity: 0.15; }
 }
 
-/* insignias de Codex y Gemini en la esquina inferior derecha */
+/* insignias de Codex, Gemini y Antigravity en la esquina inferior derecha */
 .mascot-badges {
   position: absolute;
   right: 0;
@@ -179,7 +186,8 @@
   gap: 2px;
 }
 .codex-badge,
-.gemini-badge {
+.gemini-badge,
+.antigravity-badge {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -191,11 +199,13 @@
   animation: codex-pulse 1.6s steps(2, end) infinite;
 }
 .mascot-badges .codex-badge,
-.mascot-badges .gemini-badge {
+.mascot-badges .gemini-badge,
+.mascot-badges .antigravity-badge {
   position: static;
 }
 .codex-badge svg,
-.gemini-badge svg {
+.gemini-badge svg,
+.antigravity-badge svg {
   display: block;
 }
 @keyframes codex-pulse {
@@ -275,6 +285,9 @@
   opacity: 0.2;
   animation: glint 1.8s ease-in-out infinite;
 }
+.m-glint-1 { animation-delay: 0ms; }
+.m-glint-2 { animation-delay: 300ms; }
+.m-glint-3 { animation-delay: 600ms; }
 @keyframes announce-jump {
   0%, 100% { transform: translateY(0); }
   40% { transform: translateY(-1.6px); }
@@ -288,6 +301,126 @@
 }
 @keyframes glint {
   50% { opacity: 1; }
+}
+
+/* Poses voxel: animaciones GPU (transform y opacity unicamente) */
+.m-prop-steam,
+.m-prop-sizzle,
+.m-prop-note,
+.m-prop-magnifier,
+.m-prop-paw-l,
+.m-prop-paw-r,
+.m-prop-wand-star,
+.m-prop-wand-spark,
+.m-prop-thought,
+.m-prop-halo,
+.m-prop-sleep-z,
+.mascot-pose-headphones .m-body {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.m-prop-steam {
+  animation: prop-steam 1.8s ease-out infinite;
+}
+.m-prop-steam-1 { animation-delay: 0s; }
+.m-prop-steam-2 { animation-delay: 0.55s; }
+.m-prop-steam-3 { animation-delay: 1.1s; }
+@keyframes prop-steam {
+  0% { transform: translateY(0.5px); opacity: 0.2; }
+  45% { opacity: 0.95; }
+  100% { transform: translateY(-1.4px); opacity: 0.1; }
+}
+
+.m-prop-sizzle {
+  animation: prop-sizzle 0.65s steps(2, end) infinite;
+}
+.m-prop-sizzle-1 { animation-delay: 0s; }
+.m-prop-sizzle-2 { animation-delay: 0.2s; }
+.m-prop-sizzle-3 { animation-delay: 0.4s; }
+@keyframes prop-sizzle {
+  0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.55; }
+  50% { transform: translateY(-1.1px) scale(1.15); opacity: 1; }
+}
+
+.m-prop-note {
+  animation: prop-note 1.4s ease-in-out infinite;
+}
+.m-prop-note-1 { animation-delay: 0s; }
+.m-prop-note-2 { animation-delay: 0.45s; }
+@keyframes prop-note {
+  0%, 100% { transform: translateY(0) rotate(-4deg); opacity: 0.75; }
+  50% { transform: translateY(-1px) rotate(4deg); opacity: 1; }
+}
+
+.mascot-pose-headphones .m-body {
+  animation: headphones-groove 1.1s ease-in-out infinite;
+}
+@keyframes headphones-groove {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-0.5px) rotate(1deg); }
+}
+
+.m-prop-magnifier {
+  animation: prop-magnifier 2.2s ease-in-out infinite;
+}
+@keyframes prop-magnifier {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-0.4px, -0.4px) rotate(-5deg); }
+}
+
+.m-prop-paw-l {
+  animation: prop-paw 0.34s steps(1, end) infinite;
+}
+.m-prop-paw-r {
+  animation: prop-paw 0.34s steps(1, end) 0.17s infinite;
+}
+@keyframes prop-paw {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.8px); }
+}
+
+.m-prop-wand-star {
+  animation: prop-wand-star 1.2s ease-in-out infinite;
+}
+.m-prop-wand-spark {
+  animation: prop-wand-spark 0.9s ease-in-out infinite;
+}
+@keyframes prop-wand-star {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+@keyframes prop-wand-spark {
+  0%, 100% { transform: scale(0.75); opacity: 0.35; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.m-prop-thought {
+  animation: prop-thought 1.5s steps(2, end) infinite;
+}
+.m-prop-thought-1 { animation-delay: 0s; }
+.m-prop-thought-2 { animation-delay: 0.45s; }
+.m-prop-thought-3 { animation-delay: 0.9s; }
+@keyframes prop-thought {
+  0%, 100% { transform: scale(0.9); opacity: 0.45; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.m-prop-halo {
+  animation: prop-halo 1.8s ease-in-out infinite;
+}
+@keyframes prop-halo {
+  0%, 100% { transform: scaleX(0.94) translateY(0); opacity: 0.7; }
+  50% { transform: scaleX(1.06) translateY(-0.3px); opacity: 1; }
+}
+
+.m-prop-sleep-z {
+  animation: prop-sleep-z 2.4s steps(4, end) infinite;
+}
+@keyframes prop-sleep-z {
+  0% { transform: translate(0, 0); opacity: 0.25; }
+  50% { opacity: 1; }
+  100% { transform: translate(0.8px, -1.2px); opacity: 0.2; }
 }
 
 /* Habla: tres cuadros de boca, uno cada 120 ms. */
@@ -318,7 +451,7 @@
   .mascot.mascot-talking .m-body { animation: none; }
   .mascot.mascot-announce .m-body { animation: none; }
   .m-wave, .m-glint { display: none; }
-  .m-hand, .m-dot, .m-wait, .codex-badge, .gemini-badge, .provider-badge { animation: none; }
+  .m-hand, .m-dot, .m-wait, .codex-badge, .gemini-badge, .antigravity-badge, .provider-badge { animation: none; }
   .m-codex-cursor,
   .m-codex-arm-l,
   .m-codex-arm-r,
@@ -326,6 +459,7 @@
   .m-gemini-orbit,
   .mascot-family-codex .m-body,
   .mascot-family-gemini .m-body,
+  .mascot-family-antigravity .m-body,
   .mascot-family-codex.mascot-working .m-body,
   .mascot-family-codex.mascot-working .m-codex-arm-l,
   .mascot-family-codex.mascot-working .m-codex-arm-r,
@@ -334,11 +468,24 @@
   .mascot-family-codex.mascot-tool .m-codex-arm-r,
   .mascot-family-codex.mascot-announce .m-codex-arm-r,
   .mascot-family-gemini.mascot-tool .m-body,
-  .mascot-family-gemini.mascot-working .m-gemini-orbit { animation: none; }
+  .mascot-family-gemini.mascot-working .m-gemini-orbit,
+  .mascot-pose-headphones .m-body,
+  .m-prop-steam,
+  .m-prop-sizzle,
+  .m-prop-note,
+  .m-prop-magnifier,
+  .m-prop-paw-l,
+  .m-prop-paw-r,
+  .m-prop-wand-star,
+  .m-prop-wand-spark,
+  .m-prop-thought,
+  .m-prop-halo,
+  .m-prop-sleep-z { animation: none; }
   .mascot .m-alert,
   .mascot.mascot-alert .m-body,
   .mascot-family-codex.mascot-alert .m-body,
   .mascot-family-gemini.mascot-alert .m-body,
+  .mascot-family-antigravity.mascot-alert .m-body,
   .mascot .m-sweat,
   .mascot .m-ring { animation: none; }
 }

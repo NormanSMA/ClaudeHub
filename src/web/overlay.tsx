@@ -5,8 +5,23 @@ import { useApi, type ActiveReport, type ConfigInfo, type Live, type OverlayMode
 import { ChispaCanvas, type ChispaEmote } from './mascot/ChispaCanvas'
 import { TodayCount } from './components/TodayCount'
 import { compact, fmtUsd } from './format'
-import { CodexBadge, GeminiBadge, LevelBadge, Mascot } from './mascot/Mascot'
-import { codexBusy, exhaustText, geminiBusy, levelFrom, levelText, pickMascotFamily, pickMascotState, type MascotState } from './mascot/mascotState'
+import { AntigravityBadge, CodexBadge, GeminiBadge, LevelBadge, Mascot } from './mascot/Mascot'
+import {
+  activeToolOf,
+  antigravityBusy,
+  codexBusy,
+  exhaustText,
+  familyOfModel,
+  geminiBusy,
+  levelFrom,
+  levelText,
+  pickMascotFamily,
+  pickMascotPose,
+  pickMascotState,
+  poseActivityLabel,
+  poseForTool,
+  type MascotState,
+} from './mascot/mascotState'
 import { balloonText, useUpdateNotice } from './update'
 import { SpeechBubble } from './mascot/SpeechBubble'
 import { loadSpeechMemory, pickLine, saveSpeechMemory, type SpeechLine } from './mascot/mascotSpeech'
@@ -31,7 +46,7 @@ interface HubBridge {
 }
 const hub = typeof window === 'undefined' ? undefined : (window as unknown as { hub?: HubBridge }).hub
 
-const COLLAPSED_W = 68
+const COLLAPSED_W = 72
 const BALLOON_W = 220
 const EXPANDED_W = 360
 
@@ -65,12 +80,16 @@ function Overlay() {
   const family = pickMascotFamily(data)
   const codex = codexBusy(data)
   const gemini = geminiBusy(data)
+  const antigravity = antigravityBusy(data)
   const level = levelFrom(data)
   const exhaust = exhaustText(level)
   // cerrada solo se ve la mascota con sus insignias; el detalle del nivel va en la ayuda al pasar el mouse
   const levelHint = level ? [levelText(level), level.label, exhaust].filter(Boolean).join(' · ') : null
   const { info: update, dismiss } = useUpdateNotice()
   const notice = update !== null && !open
+  const pose = petted ? 'coffee' : pickMascotPose(data, mood, notice)
+  const activity = poseActivityLabel(pose, activeToolOf(data))
+  const buttonHint = [activity, levelHint].filter(Boolean).join(' · ')
   // un globo a la vez: el aviso de version nueva tiene prioridad sobre el bocadillo
   const speaking = !open && !notice && cfg?.mascot?.talk !== false && line !== null
 
@@ -240,7 +259,8 @@ function Overlay() {
         <SpeechBubble key={line.id} text={line.text} onTyping={setTalking} onDone={() => setLine(null)} />
       )}
       <button
-        className="mascot-btn"
+        type="button"
+        className={`mascot-btn${petted ? ' petted' : ''}`}
         onPointerEnter={pet}
         onPointerDown={down}
         onPointerMove={move}
@@ -252,16 +272,17 @@ function Overlay() {
           clickTimer.current = null
         }}
         onClick={toggle}
-        title={levelHint ?? undefined}
-        aria-label={levelHint ? `Mascota de ClaudeHub. ${levelHint}` : 'Mascota de ClaudeHub'}
+        title={buttonHint}
+        aria-label={`Mascota de ClaudeHub. ${buttonHint}`}
         aria-expanded={open}
       >
-        <Mascot state={mood} family={family} size={44} level={level?.level} announce={notice} talking={speaking && talking} />
+        <Mascot state={mood} pose={pose} family={family} size={48} level={level?.level} announce={notice} talking={speaking && talking} />
         {level && <LevelBadge level={level.level} />}
-        {(codex || gemini) && (
+        {(codex || gemini || antigravity) && (
           <span className="mascot-badges">
             {codex && <CodexBadge />}
             {gemini && <GeminiBadge />}
+            {antigravity && <AntigravityBadge />}
           </span>
         )}
         {chats.length > 0 && <span className={`badge ${mood === 'alert' ? 'bad' : ''}`}>{chats.length}</span>}
@@ -270,13 +291,13 @@ function Overlay() {
   )
 }
 
-const ISLAND_COMPACT = { w: 180, h: 38 }
+const ISLAND_COMPACT = { w: 184, h: 40 }
 // alto maximo: la lista se desplaza dentro; el alto real sale del contenido
 const ISLAND_EXPANDED = { w: 460, h: 220 }
 // margen breve para que un roce del borde no cierre la isla
 const COLLAPSE_MS = 350
 const ROTATE_MS = 5_000
-const CANVAS_SIZE = 30
+const CANVAS_SIZE = 34
 
 interface IslandMetric {
   id: string
@@ -312,6 +333,9 @@ function IslandOverlay() {
   const chats = data?.chats ?? []
   const alertAt = data?.alertAt ?? 0.85
   const mood = pickMascotState(data)
+  const family = pickMascotFamily(data)
+  const pose = pickMascotPose(data, mood, false)
+  const activity = poseActivityLabel(pose, activeToolOf(data))
   const level = levelFrom(data)
   // solo la herramienta en curso: tras PostToolUse el nombre queda anotado
   const toolOf = (session?: string) =>
@@ -417,7 +441,16 @@ function IslandOverlay() {
             </span>
           )}
           <div ref={canvasBox} className="island-chispa">
-            <ChispaCanvas width={CANVAS_SIZE} height={CANVAS_SIZE} cursorRef={cursorRef} emote={emote} sleeping={mood === 'sleeping'} family={pickMascotFamily(data)} />
+            <ChispaCanvas
+              width={CANVAS_SIZE}
+              height={CANVAS_SIZE}
+              cursorRef={cursorRef}
+              emote={emote}
+              sleeping={mood === 'sleeping'}
+              family={family}
+              pose={pose}
+              state={mood}
+            />
           </div>
           {!expanded && (
             <span className="island-metric" title={metric?.title}>
@@ -427,6 +460,7 @@ function IslandOverlay() {
           {expanded && (
             <>
               <strong>{chats.length} {chats.length === 1 ? 'chat activo' : 'chats activos'}</strong>
+              <span className="island-activity">{activity}</span>
               {level && <span className="island-level">{[levelText(level), level.label].join(' · ')}</span>}
               <button
                 type="button"
@@ -451,10 +485,13 @@ function IslandOverlay() {
             {chats.length === 0 && <li className="island-empty">Sin chats activos</li>}
             {chats.map((c) => {
               const chatTool = toolOf(c.session)
+              const chatFamily = familyOfModel(c.model, c.source)
+              const chatState: MascotState = c.context.pct >= alertAt ? 'alert' : c.working ? 'working' : 'happy'
+              const chatPose = c.working ? poseForTool(chatTool) : 'coffee'
               const pct = Math.round(c.context.pct * 100)
               return (
                 <li key={c.session} className="island-row">
-                  <span className={`island-dot ${c.working ? 'on' : ''}`} aria-hidden="true" />
+                  <Mascot family={chatFamily} pose={chatPose} state={chatState} size={18} />
                   <span className="island-title">{c.title}</span>
                   <span className="island-meta">{chatTool ?? c.project}</span>
                   <span className={`island-pct ${c.context.pct >= alertAt ? 'bad' : ''}`}>{pct}%</span>

@@ -38,6 +38,10 @@ export interface Rec {
   source?: Source
   /** modo rapido de Claude (`usage.speed`). Si falta, velocidad estandar */
   speed?: 'fast'
+  /** comando slash o accion asociada en Loom, si viene en el registro */
+  command?: string
+  /** latencia de ejecucion en milisegundos, si viene en el registro */
+  latencyMs?: number
 }
 
 export const sourceOf = (r: Rec): Source => r.source ?? 'claude'

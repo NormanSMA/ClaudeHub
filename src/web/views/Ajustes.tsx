@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useApi, type Billing, type OverlayMode, type PriceOverride, type SettingsInfo } from '../api'
 import { int } from '../format'
 import { animationsOn, setAnimations } from '../components/AnimatedNumber'
+import { MascotGallery } from '../mascot/MascotGallery'
 import { normVersion, useUpdateCheck } from '../update'
 
 function AnimationsToggle() {
@@ -191,6 +192,7 @@ export function SettingsView() {
           <option value="corner">Esquina</option>
           <option value="island">Isla superior</option>
         </select>
+        <MascotGallery />
       </fieldset>
 
       <fieldset className="field pricing-settings">

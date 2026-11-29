@@ -1,5 +1,9 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import type { ActiveReport } from '../src/web/api'
+import { MascotGallery } from '../src/web/mascot/MascotGallery'
+import { MASCOT_POSES, poseActivityLabel } from '../src/web/mascot/mascotState'
 import { clickAction, islandMetrics, isPetting } from '../src/web/overlay'
 
 describe('caricias de la mascota', () => {
@@ -46,5 +50,34 @@ describe('datos de la isla compacta', () => {
     expect(islandMetrics(null)).toEqual([])
     expect(islandMetrics({ todayCostUsd: 0 } as unknown as ActiveReport).map((m) => m.id)).toEqual(['cost'])
     expect(islandMetrics({ level: { ...level, level: 9 } } as unknown as ActiveReport)).toEqual([])
+  })
+})
+
+describe('galeria de mascotas', () => {
+  it('renderiza las 4 familias, las 8 poses, ambos escenarios y botones con type="button"', () => {
+    const html = renderToStaticMarkup(createElement(MascotGallery))
+
+    for (const label of ['Claude', 'Codex', 'Gemini', 'Antigravity']) {
+      expect(html).toContain(label)
+    }
+    for (const pose of MASCOT_POSES) {
+      expect(html).toContain(`mascot-pose-${pose}`)
+      expect(html).toContain(poseActivityLabel(pose))
+    }
+
+    expect(html).toContain('Flotante SVG')
+    expect(html).toContain('Isla Canvas 60fps')
+    expect(html).toContain('class="mascot ')
+    expect(html).toContain('<canvas')
+    expect(html).toContain('Saludar')
+    expect(html).toContain('Apretar')
+    expect(html).toContain('Saltar')
+    expect(html).toContain('Marear')
+
+    const buttons = [...html.matchAll(/<button\b([^>]*)>/g)]
+    expect(buttons.length).toBeGreaterThanOrEqual(4 + 8 + 3 + 4)
+    for (const [, attrs] of buttons) {
+      expect(attrs).toMatch(/\btype="button"/)
+    }
   })
 })
